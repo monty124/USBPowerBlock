@@ -117,6 +117,55 @@ To integrate into Home Assistant, configure your MQTT settings, more information
 
 To flash the module you can use the headers next to USB1 to interface with the serial pins on the module to flash, these are 1.27mm pitch headers, and you will need a USB to Serial adaptor OR an ESP wired to serial flash (see [ESP Flash](./ESP%20Flash.MD))
 
+## I want a single switch to control all 5 USB ports
+
+USB port 1 becomes the main switch, and ports 2 to 5 follow it.
+
+1. Set up the template above first. Keep the 5 different relay numbers. If you give them all the same number, only one port will work.
+2. In the Tasmota web page, open **Tools** > **Console** (**Consoles** > **Console** on older versions).
+3. Paste this line and press Enter:
+
+   `Rule1 ON Power1#state DO Backlog Power2 %value%; Power3 %value%; Power4 %value%; Power5 %value% ENDON`
+
+4. Paste this line and press Enter to turn the rule on:
+
+   `Rule1 1`
+
+5. Turn port 1 on, then off. All 5 ports should do the same, one after the other.
+
+6. Optional: rename the first button so it is clear which one is the main switch. Paste this line and press Enter:
+
+   `WebButton1 ALL USB`
+
+The Tasmota web page will still show 5 buttons. Tasmota shows a button for every relay, and we did not find a setting to hide them. You can still switch ports 2 to 5 on their own.
+
+### Home Assistant
+
+If you want to see only one switch, use Home Assistant. Choose one of these:
+
+- **With the rule above:** add only the port 1 switch to your dashboard. It controls all 5 ports.
+- **Without the rule:** group the 5 switches in Home Assistant. You do not need to change anything in Tasmota.
+  1. Go to **Settings** > **Devices & services** > **Helpers**.
+  2. Select **Create helper** > **Group** > **Switch group**.
+  3. Give it a name, add the 5 USB switches, then save it.
+  4. Add the new switch to your dashboard.
+
+### Go back to 5 separate switches
+
+1. Open the Tasmota console again.
+2. Paste this line and press Enter to turn the rule off:
+
+   `Rule1 0`
+
+3. Paste this line and press Enter to delete the rule. The single `"` is correct:
+
+   `Rule1 "`
+
+4. If you renamed the first button, paste this line and press Enter to go back to the default name:
+
+   `WebButton1 "`
+
+5. Turn port 1 on, then off. Only port 1 should change.
 
 # What Next?
 
@@ -141,7 +190,7 @@ This project is designed by a person. AI helped with some of the documentation.
 | This README, except the items below | monty124 |
 | [Assembly guide](./Assembly/README.md) text | AI, from monty124's photos, design files and instructions |
 | [ESP Flash](./ESP%20Flash.MD) text and wiring diagram | AI, from monty124's design files |
-| AI Usage and License sections of this README, the fuse table, and corrections to ratings, flashing notes and part links | AI, at monty124's direction |
+| Single switch, AI Usage and License sections of this README, the fuse table, and corrections to ratings, flashing notes and part links | AI, at monty124's direction |
 
 The AI used was Claude Opus 5.6 (Anthropic), with Claude Code.
 
