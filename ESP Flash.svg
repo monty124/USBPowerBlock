@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="470" viewBox="0 0 840 470" role="img" aria-label="Schematic: ESP32 DevKit V1 with EN tied to ground. Its 3V3, RX0, TX0 and GND connect straight to USBPowerBlock header J6 pin 1 3V3, pin 2 RXD, pin 3 TXD and pin 5 GND. A push button connects J6 pin 4 IO0 to ground.">
+      <style>
+        svg { --panel: #ffffff; --muted: #5d6862; --sig: #0f6fb8; --pwr: #c0392b; --tie: #b26a00; --dim: #9aa39e;
+          color: #1d2420; font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+        @media (prefers-color-scheme: dark) {
+          svg { --panel: #1b211e; --muted: #9aa59f; --sig: #5cb3f2; --pwr: #ff7a6b; --tie: #f0a43a; --dim: #5d6862; color: #e3e8e4; }
+        }
+      </style>
+      <rect width="840" height="470" rx="6" fill="var(--panel)"/>
+      <!-- DevKit board -->
+      <rect x="30" y="60" width="300" height="370" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <text x="44" y="84" font-size="13" font-weight="600" fill="currentColor">ESP32 DevKit V1</text>
+      <text x="44" y="100" font-size="11" fill="var(--muted)">used as USB-UART + 3.3 V supply</text>
+
+      <!-- USB jack -->
+      <rect x="12" y="170" width="26" height="60" rx="3" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+      <text x="25" y="250" font-size="11" text-anchor="middle" fill="var(--muted)">USB</text>
+      <polyline points="38,185 55,185 55,150 70,150" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="48" y="142" font-size="10" text-anchor="middle" fill="var(--muted)">5V</text>
+      <line x1="38" y1="215" x2="70" y2="215" stroke="currentColor" stroke-width="1.2"/>
+      <text x="54" y="210" font-size="10" text-anchor="middle" fill="var(--muted)">D±</text>
+
+      <!-- AMS1117 -->
+      <rect x="70" y="132" width="110" height="36" rx="3" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+      <text x="125" y="155" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">AMS1117</text>
+
+      <!-- CP2102 -->
+      <rect x="70" y="182" width="110" height="90" rx="3" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+      <text x="125" y="217" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">CP2102</text>
+      <text x="125" y="233" font-size="10" text-anchor="middle" fill="var(--muted)">or CH340</text>
+      <text x="125" y="249" font-size="10" text-anchor="middle" fill="var(--muted)">USB-UART</text>
+
+      <!-- ESP32 module, held in reset -->
+      <rect x="150" y="310" width="130" height="70" rx="3" fill="none" stroke="var(--dim)" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="215" y="335" font-size="12" font-weight="600" text-anchor="middle" fill="var(--dim)">ESP32</text>
+      <text x="215" y="351" font-size="10" text-anchor="middle" fill="var(--dim)">held in reset,</text>
+      <text x="215" y="365" font-size="10" text-anchor="middle" fill="var(--dim)">TX/RX released</text>
+
+      <!-- internal nets to pins -->
+      <line x1="180" y1="150" x2="330" y2="150" stroke="var(--pwr)" stroke-width="2"/>
+      <line x1="180" y1="200" x2="330" y2="200" stroke="var(--sig)" stroke-width="2"/>
+      <line x1="180" y1="250" x2="330" y2="250" stroke="var(--sig)" stroke-width="2"/>
+      <line x1="280" y1="345" x2="330" y2="345" stroke="var(--dim)" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+      <!-- DevKit pin labels -->
+      <g font-size="12" text-anchor="end" fill="currentColor">
+        <text x="322" y="144">3V3</text>
+        <text x="322" y="194">RX0</text>
+        <text x="322" y="244">TX0</text>
+        <text x="322" y="339">EN</text>
+        <text x="322" y="394">GND</text>
+      </g>
+      <g fill="var(--panel)" stroke="currentColor" stroke-width="1.5">
+        <rect x="326" y="146" width="8" height="8"/><rect x="326" y="196" width="8" height="8"/><rect x="326" y="246" width="8" height="8"/><rect x="326" y="341" width="8" height="8"/><rect x="326" y="396" width="8" height="8"/>
+      </g>
+
+      <!-- External wiring -->
+      <line x1="334" y1="150" x2="676" y2="150" stroke="var(--pwr)" stroke-width="2.5"/>
+      <text x="420" y="142" font-size="11" fill="var(--pwr)">3.3 V only, never 5 V</text>
+      <line x1="334" y1="200" x2="676" y2="200" stroke="var(--sig)" stroke-width="2.5"/>
+      <text x="420" y="192" font-size="11" fill="var(--sig)">RX → RX (straight)</text>
+      <line x1="334" y1="250" x2="676" y2="250" stroke="var(--sig)" stroke-width="2.5"/>
+      <text x="420" y="242" font-size="11" fill="var(--sig)">TX → TX (straight)</text>
+
+      <!-- EN tie -->
+      <polyline points="334,345 370,345 370,400" fill="none" stroke="var(--tie)" stroke-width="2.5"/>
+      <text x="378" y="349" font-size="11" fill="var(--tie)">EN → GND, permanent</text>
+
+      <!-- GND rail -->
+      <line x1="334" y1="400" x2="676" y2="400" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="370" cy="400" r="4" fill="currentColor"/>
+      <circle cx="590" cy="400" r="4" fill="currentColor"/>
+      <!-- ground symbol -->
+      <line x1="440" y1="400" x2="440" y2="420" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="428" y1="420" x2="452" y2="420" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="433" y1="426" x2="447" y2="426" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="437" y1="432" x2="443" y2="432" stroke="currentColor" stroke-width="1.5"/>
+      <text x="460" y="424" font-size="11" fill="var(--muted)">GND</text>
+
+      <!-- SW1 BOOT: J6 pin 4 (y=300) -> button at x=590 -> GND -->
+      <polyline points="676,300 590,300 590,334" fill="none" stroke="currentColor" stroke-width="2"/>
+      <line x1="590" y1="366" x2="590" y2="400" stroke="currentColor" stroke-width="2"/>
+      <circle cx="590" cy="338" r="3.5" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="590" cy="362" r="3.5" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="602" y1="332" x2="602" y2="368" stroke="currentColor" stroke-width="2"/>
+      <line x1="602" y1="350" x2="614" y2="350" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="614" y1="343" x2="614" y2="357" stroke="currentColor" stroke-width="1.5"/>
+      <text x="622" y="348" font-size="11" font-weight="600" fill="currentColor">SW1</text>
+      <text x="622" y="362" font-size="11" fill="var(--muted)">BOOT</text>
+
+      <!-- USBPowerBlock header J6 -->
+      <rect x="680" y="70" width="140" height="360" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <text x="750" y="40" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">USBPowerBlock J6</text>
+      <text x="750" y="58" font-size="11" text-anchor="middle" fill="var(--muted)">to U1 ESP-WROOM-02</text>
+      <g fill="var(--panel)" stroke="currentColor" stroke-width="1.5">
+        <circle cx="680" cy="150" r="4.5"/><circle cx="680" cy="200" r="4.5"/><circle cx="680" cy="250" r="4.5"/><circle cx="680" cy="300" r="4.5"/><circle cx="680" cy="400" r="4.5"/>
+      </g>
+      <g font-size="12" fill="currentColor">
+        <text x="694" y="154">1 3V3</text><text x="694" y="204">2 RXD</text><text x="694" y="254">3 TXD</text><text x="694" y="304">4 IO0</text><text x="694" y="404">5 GND</text>
+      </g>
+    </svg>

@@ -17,7 +17,7 @@ Want it to be integrated into [Home Assistant](https://www.home-assistant.io/) a
 
 Want more than one device powered from a single power source, you will need a powered hub and multiple other devices, or multiple power sources, this effectively combines 5 [sinilinks'](https://www.aliexpress.com/w/wholesale-TZT-sinilink-USB.html?spm=a2g0o.productlist.search.0) into a single unit.
 
-It has been designed to power a device up to 500mA with the listed BOM, but is flexible (see Options below)
+It has been designed to power low current devices, up to 500mA per port, but is flexible. The fuses in the listed BOM are rated for 200mA continuous and can trip on the way to 500mA. If you need the full 500mA per port, fit the 750mA fuse instead (see Options below)
 
 500mA was chosen as a default, as a 5v 2.5A/3A powesupply is very common and affordable (you probably already have one!) and this was intended to switch very low current devices (think, lights, IoT devices, etc)
 
@@ -34,19 +34,19 @@ Note, this does not identify itself as a PD or Battery Charging (BC) Device! (ye
 |Reference            |Value                    |Datasheet                                                                                                              |Qty                                                      |Product_Link|
 |---------------------|-------------------------|-----------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------|------------|
 |C1,C3,C4,C6          |0.1UF-0805-25V-_+80_-20%_|https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_TORCH-CT41G-0805-2X1-50V-0-1-F-K-N_C126469.pdf                |4                                                        |https://www.lcsc.com/product-detail/C126469.html|
-|C2,C5                |10UF-0805-16V-10%        |https://www.lcsc.com/datasheet/lcsc_datasheet_2409292003_Vishay-Intertech-VJ0805G106KXYTW1BC_C5334346.pdf              |2                                                        |https://www.lcsc.com/product-detail/C5334346.html|
-|D1 |Blue |https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2208221800_TCWIN-TC0805GF01-1CSA_C5137315.pdf|1  |https://lcsc.com/product-detail/C5137315.html|
-|D2 |Green|https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2410121920_Lite-On-LTST-C170KGKT_C98221.pdf  |1  |https://lcsc.com/product-detail/C5137315.html|
-|D3 |Red  |https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2504101957_XINGLIGHT-XL-2012SURC_C965812.pdf |1  |https://lcsc.com/product-detail/C5137315.html|
+|C2,C5                |10UF-0805-16V-10%        |https://www.lcsc.com/datasheet/C1713.pdf|2                                                        |https://www.lcsc.com/product-detail/C1713.html|
+|D1 |Blue |https://www.lcsc.com/datasheet/C965817.pdf|1  |https://www.lcsc.com/product-detail/C965817.html|
+|D2 |Green|https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2410121920_Lite-On-LTST-C170KGKT_C98221.pdf  |1  |https://www.lcsc.com/product-detail/C98221.html|
+|D3 |Red  |https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2504101957_XINGLIGHT-XL-2012SURC_C965812.pdf |1  |https://www.lcsc.com/product-detail/C965812.html|
 |F1,F2,F3,F4,F5       |JK-SMD0805-020-30V       |https://www.lcsc.com/datasheet/lcsc_datasheet_2007081813_Jinrui-Electronic-Materials-Co--JK-SMD0805-020-30V_C516070.pdf|5                                                        |https://www.lcsc.com/product-detail/C516070.html|
 |J1,J2,J3,J4,J5       |USB_A                    | Vertical USB-A                                                                                                                      |5                                                        |https://www.aliexpress.com/item/1005005865561469.html or https://www.lcsc.com/product-detail/C456015.html|
-|J6 |IO   |~                                         |1  |~                                                    |
+|J6 |IO   |1.27mm pitch pin header, single row, 1x5 pins (only needed for flashing)|1  |https://www.aliexpress.com/item/4000979931385.html|
 |J7                   |Power_In                 | XH2.5                                                                                                                      |1                                                        |https://www.aliexpress.com/item/1005003137518807.html|
 |Q1,Q2,Q3,Q4,Q5       |LMAK15N10                |https://www.lcsc.com/datasheet/lcsc_datasheet_2504180925_VBsemi-Elec-ME15N10-VB_C710010.pdf                            |5                                                        |https://www.lcsc.com/product-detail/C710010.html|
 |R1,R3,R4,R5,R7,R9,R11,R15,R16|10KOHM-0805-1_10W-1%     |https://www.lcsc.com/datasheet/lcsc_datasheet_2410121912_TyoHM-RMC080510K5-N_C269724.pdf                               |9                                                        |https://www.lcsc.com/product-detail/C269724.html|
 |R2,R6,R8,R10,R12     |100R                     |https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1000T5E_C17408.pdf             |5                                                        |https://www.lcsc.com/product-detail/C17408.html|
-|R13,R17|68OHM-0805-1_10W-1%|https://www.lcsc.com/datasheet/lcsc_datasheet_2410121912_TyoHM-RMC080510K5-N_C269724.pdf|2  |https://www.lcsc.com/product-detail/C269724.html|
-|R14    |470OHM-0805-1_10W-1%|https://www.lcsc.com/datasheet/lcsc_datasheet_2410121912_TyoHM-RMC080510K5-N_C269724.pdf|1  |https://www.lcsc.com/product-detail/C269724.html|
+|R13,R17|68OHM-0805-1_10W-1%|https://www.lcsc.com/datasheet/C17802.pdf|2  |https://www.lcsc.com/product-detail/C17802.html|
+|R14    |470OHM-0805-1_10W-1%|https://www.lcsc.com/datasheet/C17710.pdf|1  |https://www.lcsc.com/product-detail/C17710.html|
 |U1                   |ESP-WROOM-02             |https://www.espressif.com/sites/default/files/documentation/0c-esp-wroom-02_datasheet_en.pdf                           |1                                                        |https://www.lcsc.com/product-detail/C529584.html|
 |U2                   |AMS1117-3.3              |http://www.advanced-monolithic.com/pdf/ds1117.pdf                                                                      |1                                                        |https://www.lcsc.com/product-detail/C2992570.html|
 
@@ -54,7 +54,7 @@ Misc Components:
 
 | Product | Example Link | Qty |
 | ------- | -------------| --- |
-| 5V 2.5A (min) Power Supply | https://www.wagneronline.com.au/5-volt-3a-switch-mode/power-supplies/power-lighting/smp5v-3a-21r-35234/10297/pd/ | 1 |
+| 5V 2.5A (min) Power Supply, 3A if you want the full 500mA on all 5 ports | https://www.wagneronline.com.au/5-volt-3a-switch-mode/power-supplies/power-lighting/smp5v-3a-21r-35234/10297/pd/ | 1 |
 | Power Socket 5.5x2.1mm| https://www.aliexpress.com/item/1005002601060281.html | 1 |
 | Hook Up Wire ~24AWG | https://www.aliexpress.com/item/1005007278251470.html | 1x Length Red <br> 1x Length Black |
 | PCB | [Here](./USBPowerBlock/gerber) | 1 |
@@ -68,11 +68,15 @@ Misc Components:
 - Swap out your power adaptor for something that can supply your desired current along with approx (at least) ~250mA for the ESP
 - Replace F1-F5 with a suitable current rating; 0805 package self healing fuse
 
-  - https://www.lcsc.com/product-detail/C516070.html 500mA
-  - https://www.lcsc.com/product-detail/C369151.html 1.5A
-  - https://www.lcsc.com/product-detail/C2830234.html 2.2A
-  
-The MOSFETS are rated to approx 15A each, which is overkill.
+| Fuse | Continuous (hold) | Trips at | Use for |
+| ---- | ----------------- | -------- | ------- |
+| [C516070](https://www.lcsc.com/product-detail/C516070.html) (listed BOM) | 200mA | 500mA | Low current devices. It can work above 200mA, but may trip before 500mA, especially when warm |
+| [C369151](https://www.lcsc.com/product-detail/C369151.html) | 750mA | 1.5A | **Recommended for the full 500mA per port** |
+| [C2830234](https://www.lcsc.com/product-detail/C2830234.html) | 1.1A | 2.2A | Higher current devices |
+
+The hold current is what the fuse can carry all the time. The trip current is where it will switch off.
+
+The MOSFETs have a rated capacity of approx 15A each. They will not reach this here, as the ESP only drives them at 3.3V and the 15A rating needs a higher gate voltage. Test and check for heat before you use higher currents.
 
 ## I don't need switched outputs but want like 5 powered USB ports
 
@@ -97,11 +101,21 @@ STL's are available in this repo to print or have printed
 
 # Assembly
 
-TBC
+See the [Assembly guide](./Assembly/README.md) for step-by-step instructions with photos
 
 # Tasmota
 
-TBC
+The ESP module needs Tasmota on it. A new module from a parts supplier (including the one in the BOM) will normally **not** have Tasmota, so flash it first, see [ESP Flash](./ESP%20Flash.MD).
+
+Once it is flashed, connect it to your wifi, then use the following template code to enable
+
+`{"NAME":"USBPowerBlock","ARCH":"ESP8266","GPIO":[0,0,0,0,224,225,0,0,226,227,228,0,288,0],"FLAG":0,"BASE":18}`
+
+You can alter your device name and each output name here.
+
+To integrate into Home Assistant, configure your MQTT settings, more information at https://tasmota.github.io
+
+To flash the module you can use the headers next to USB1 to interface with the serial pins on the module to flash, these are 1.27mm pitch headers, and you will need a USB to Serial adaptor OR an ESP wired to serial flash (see [ESP Flash](./ESP%20Flash.MD))
 
 
 # What Next?
@@ -111,6 +125,40 @@ Some notes on desired features! (maybe, but probably not)
 - Power from a 12V supply?
 - Increased power outputs and PD/BC support?
 - Compliant USB-C PD Power Source 
-- Completed photos
+- ~~Completed photos~~
 - Flexypin-less design?
 - ESP32-C3-WROOM design (ESP-WROOM-02 is EOL) with and without FlexyPin
+
+# AI Usage
+
+This project is designed by a person. AI helped with some of the documentation.
+
+| Item | Made by |
+| ---- | ------- |
+| Schematic, PCB and Gerber files | monty124 |
+| 3D printed case | monty124 |
+| Photos | monty124 |
+| This README, except the items below | monty124 |
+| [Assembly guide](./Assembly/README.md) text | AI, from monty124's photos, design files and instructions |
+| [ESP Flash](./ESP%20Flash.MD) text and wiring diagram | AI, from monty124's design files |
+| AI Usage and License sections of this README, the fuse table, and corrections to ratings, flashing notes and part links | AI, at monty124's direction |
+
+The AI used was Claude Opus 5.6 (Anthropic), with Claude Code.
+
+monty124 built the board and confirmed that it works.
+
+# License
+
+Copyright (c) 2025-2026 monty124
+
+This project is licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](./License) (CC BY-NC-SA 4.0).
+
+- You can copy, change and share this project for non-commercial purposes.
+- You must give credit to monty124, link to the licence, and say if you made changes.
+- If you share a changed version, you must use the same licence.
+- **Commercial use is not allowed.** This includes selling boards or kits made from these files. Contact me first if you want to do this.
+- There is no warranty.
+
+This is a summary only. The licence text applies.
+
+Some component symbols, footprints and 3D models come from other sources and keep their own licences.
