@@ -95,7 +95,7 @@ Do this first, while the board is empty and the jumpers are easy to reach.
 
 ## Part 2: Make the power cable
 
-**You need:** DC socket (5.5 × 2.1 mm) with its nut, red wire, black wire, red and black heat-shrink tube, 2-pin XH plug and two metal contacts.
+**You need:** DC socket (5.5 × 2.1 mm, the centre pin must match your power supply plug) with its nut, red wire, black wire, red and black heat-shrink tube, 2-pin XH plug and two metal contacts.
 
 <img src="./20251019_125116.jpg" width="400" alt="Parts for the power cable: nut, DC socket, white plug, two metal contacts, red and black wire, red and black heat-shrink tube">
 

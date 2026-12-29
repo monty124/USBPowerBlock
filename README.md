@@ -54,12 +54,15 @@ Misc Components:
 
 | Product | Example Link | Qty |
 | ------- | -------------| --- |
-| 5V 2.5A (min) Power Supply, 3A if you want the full 500mA on all 5 ports | https://www.wagneronline.com.au/5-volt-3a-switch-mode/power-supplies/power-lighting/smp5v-3a-21r-35234/10297/pd/ | 1 |
-| Power Socket 5.5x2.1mm| https://www.aliexpress.com/item/1005002601060281.html | 1 |
+| 5V 2.5A (min) Power Supply with a 5.5x2.1mm plug, 3A if you want the full 500mA on all 5 ports. See the note below | https://www.wagneronline.com.au/5-volt-3a-switch-mode/power-supplies/power-lighting/smp5v-3a-21r-35234/10297/pd/ | 1 |
+| Power Socket 5.5x2.1mm. The link has both 2.1mm and 2.5mm, see the note below | https://www.aliexpress.com/item/1005002601060281.html | 1 |
+| 2-wire USB-C Power Socket (optional, use instead of the 5.5x2.1mm socket, see [Options](#i-want-usb-c-power-input)) | https://www.aliexpress.com/item/1005005398071574.html | 1 |
 | Hook Up Wire ~24AWG | https://www.aliexpress.com/item/1005007278251470.html | 1x Length Red <br> 1x Length Black |
 | PCB | [Here](./USBPowerBlock/gerber) | 1 |
 | Case | [Here](./Case) | 1 |
 | Flexy Pins | https://core-electronics.com.au/flexypin-pack-of-100.html | 18 |
+
+**Note:** the centre pin size of the power supply plug and the power socket must match. Use 2.1mm for both, or 2.5mm for both. They look almost the same, so check before you order.
 
 # Options
 
@@ -116,6 +119,23 @@ You can alter your device name and each output name here.
 To integrate into Home Assistant, configure your MQTT settings, more information at https://tasmota.github.io
 
 To flash the module you can use the headers next to USB1 to interface with the serial pins on the module to flash, these are 1.27mm pitch headers, and you will need a USB to Serial adaptor OR an ESP wired to serial flash (see [ESP Flash](./ESP%20Flash.MD))
+
+## I want USB-C power input
+
+You can use a [2-wire USB-C socket](https://www.aliexpress.com/item/1005005398071574.html) (option 2P-A) instead of the 5.5x2.1mm power socket.
+
+1. Print the USB-C version of the case bottom, see the [Case guide](./Case/Readme.md#which-bottom-do-i-need).
+2. Push the socket into the slot from the outside until it clips in.
+3. Fit the 2-pin XH plug for J7 to the wires: red to `5V`, black to `GND`. Check the polarity with a multimeter before you connect the board.
+4. Use a 5V USB power supply that can deliver enough current for your devices, see the parts list above.
+
+The socket has only two wires, power and ground. Use a USB-A to USB-C cable. A USB-C to USB-C cable may not give any power with this type of socket.
+
+This is for power input only. The 5 outputs are still USB-A.
+
+## I want dimmer LEDs
+
+The blue (D1) and red (D3) LEDs are bright. To make them dimmer, swap R13 (blue) and R17 (red) from 68 ohm to **470 ohm**. Use the same 0805 size. This is the same part as R14 in the [BOM](#bom).
 
 ## I want a single switch to control all 5 USB ports
 
@@ -185,12 +205,14 @@ This project is designed by a person. AI helped with some of the documentation.
 | Item | Made by |
 | ---- | ------- |
 | Schematic, PCB and Gerber files | monty124 |
-| 3D printed case | monty124 |
+| 3D printed case, except the lids | monty124 |
+| [Gerber folder Readme](./USBPowerBlock/gerber/README.md) | AI, at monty124's direction |
+| Case lids, renders and [Case Readme](./Case/Readme.md) | AI, from monty124's original lid design and test prints |
 | Photos | monty124 |
 | This README, except the items below | monty124 |
 | [Assembly guide](./Assembly/README.md) text | AI, from monty124's photos, design files and instructions |
 | [ESP Flash](./ESP%20Flash.MD) text and wiring diagram | AI, from monty124's design files |
-| Single switch, AI Usage and License sections of this README, the fuse table, and corrections to ratings, flashing notes and part links | AI, at monty124's direction |
+| USB-C power input, Dimmer LEDs, Single switch, AI Usage and License sections of this README, the fuse table, and corrections to ratings, flashing notes and part links | AI, at monty124's direction |
 
 The AI used was Claude Opus 5.6 (Anthropic), with Claude Code.
 

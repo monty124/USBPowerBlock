@@ -35,3 +35,4 @@ USBPowerBlock.zip
 
 # Synology thumbnail folders
 @eaDir/
+*.py
