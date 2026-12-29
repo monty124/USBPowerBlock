@@ -47,4 +47,4 @@ For other printers, use the `.stl` files. Print the lid with the flat side down.
 
 ## Changing the lid
 
-`lid.py` makes both lids (needs CadQuery). If the lid is too tight or too loose on your printer, change `PRESS` by 0.05 mm at a time. The `.step` files are for editing in CAD software.
+To change the lid, open the `.step` files in your CAD software.
