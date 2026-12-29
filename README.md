@@ -120,6 +120,8 @@ To integrate into Home Assistant, configure your MQTT settings, more information
 
 To flash the module you can use the headers next to USB1 to interface with the serial pins on the module to flash, these are 1.27mm pitch headers, and you will need a USB to Serial adaptor OR an ESP wired to serial flash (see [ESP Flash](./ESP%20Flash.MD))
 
+If you dont want to solder a header pin then something like [this](https://www.aliexpress.com/item/1005013230056440.html) may be suitable, ensure it is a 1.27 pitch 5 pin, or go for a 6 pin if you want it to be flexible for a sinilink and dont use one of the end pogo pins! Sinilink shares the same 1.27mm pitch.
+
 ## I want USB-C power input
 
 You can use a [2-wire USB-C socket](https://www.aliexpress.com/item/1005005398071574.html) (option 2P-A) instead of the 5.5x2.1mm power socket.
